@@ -54,7 +54,6 @@ static void run_example_smoke_test(void) {
                c_mismatch, expected[c_mismatch], z_c[c_mismatch]);
     }
 
-    /* Uncomment once saxpy_asm is added to the project:
     saxpy_asm(n, a, x, y, z_asm);
     print_first_ten("x86-64 output", z_asm, n);
     size_t idx = 0;
@@ -63,7 +62,7 @@ static void run_example_smoke_test(void) {
     } else {
         printf("Correctness check FAILED at index %zu (C=%.6f, ASM=%.6f).\n", idx, z_c[idx], z_asm[idx]);
     }
-    */
+    
     (void)z_asm;
     printf("\n");
 }
