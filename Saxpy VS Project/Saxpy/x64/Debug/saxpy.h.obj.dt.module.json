@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Saxpy\\x64\\Debug\\saxpy.obj",
+            "outputs": [
+                "Saxpy\\x64\\Debug\\saxpy.h.obj.dt.module.json",
+                "Saxpy\\x64\\Debug\\saxpy.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

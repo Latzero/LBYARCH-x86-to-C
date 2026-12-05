@@ -19,10 +19,10 @@ This project implements and benchmarks the **SAXPY** kernel (`Z[i] = A * X[i] + 
 ## Screenshots
 
 ### C Output & Baseline Check
-![C Output and Correctness Check](screenshots/c-output.png)
+![C Output and Correctness Check](Screenshots/c-output.png)
 
 ### x86-64 MASM Output & Correctness Check Using C Output
-![x86-64 Output and Correctness Check](screenshots/x86-64-output.png)
+![x86-64 Output and Correctness Check](Screenshots/x86-64-output.png)
 
 ## Walkthrough Video
 [Watch the video here](#)
