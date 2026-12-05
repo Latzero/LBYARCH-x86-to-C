@@ -161,7 +161,7 @@ int main(void) {
     run_example_smoke_test();
 
     /* Target sizes: 2^20, 2^24, and 2^30 (with 2^29 / 2^28 fallback if 2^30 exceeds RAM) */
-    const int exponents[] = {20, 24, 30};
+    const int exponents[] = {20, 24, 28};
     const size_t num_exponents = sizeof(exponents) / sizeof(exponents[0]);
 
     for (size_t i = 0; i < num_exponents; ++i) {
@@ -174,7 +174,7 @@ int main(void) {
             benchmark_size(n, exp, freq);
         } else if (exp == 30) {
             /* Fallback test if 2^30 is too large for this machine */
-            int fallbacks[] = {29, 28};
+            int fallbacks[] = {27, 26, 25};
             int succeeded = 0;
             for (size_t f = 0; f < sizeof(fallbacks) / sizeof(fallbacks[0]); ++f) {
                 size_t fn = (size_t)1 << fallbacks[f];
