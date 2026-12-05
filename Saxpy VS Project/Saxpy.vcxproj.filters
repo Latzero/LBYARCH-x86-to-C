@@ -15,21 +15,21 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\Documents\Coding\University\Year 4\LBYARCH Project\LBYARCH-x86-to-C\saxpy.h">
+    <ClInclude Include="Source Code\saxpy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\Documents\Coding\University\Year 4\LBYARCH Project\LBYARCH-x86-to-C\main.c">
+    <ClCompile Include="Source Code\main.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Documents\Coding\University\Year 4\LBYARCH Project\LBYARCH-x86-to-C\saxpy.c">
+    <ClCompile Include="Source Code\saxpy.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\Documents\Coding\University\Year 4\LBYARCH Project\LBYARCH-x86-to-C\saxpy.asm">
+    <MASM Include="Source Code\saxpy_asm.asm">
       <Filter>Source Files</Filter>
-    </None>
+    </MASM>
   </ItemGroup>
 </Project>

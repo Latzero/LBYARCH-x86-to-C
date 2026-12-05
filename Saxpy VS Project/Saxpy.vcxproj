@@ -19,14 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="saxpy.h" />
+    <ClInclude Include="Source Code\saxpy.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.c" />
-    <ClCompile Include="saxpy.c" />
+    <ClCompile Include="Source Code\main.c" />
+    <ClCompile Include="Source Code\saxpy.c" />
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="saxpy_asm.asm" />
+    <MASM Include="Source Code\saxpy_asm.asm" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

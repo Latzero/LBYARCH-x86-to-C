@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Saxpy.vcxproj" />
+  <Project Path="Saxpy.vcxproj" Id="d3dff7f4-7f22-400b-8294-056ca02c7dd9" />
 </Solution>
