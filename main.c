@@ -53,7 +53,7 @@ static void run_example_test(void) {
         printf("Correctness check (C) FAILED at index %zu (expected=%.6f, actual=%.6f).\n",
                c_mismatch, expected[c_mismatch], z_c[c_mismatch]);
     }
-
+    
     saxpy_asm(n, a, x, y, z_asm);
     print_first_ten("x86-64 output", z_asm, n);
     size_t idx = 0;
@@ -121,7 +121,7 @@ static void benchmark_size(size_t n, int exp_pow2, LARGE_INTEGER freq) {
     double avg_c_ms = total_c_ms / (double)BENCH_RUNS;
     print_first_ten("C kernel Z", z_c, n);
     printf("C kernel average time over %d runs: %.6f ms\n", BENCH_RUNS, avg_c_ms);
-
+    
     double total_asm_ms = 0.0;
     for (int run = 0; run < BENCH_RUNS; ++run) {
         LARGE_INTEGER t0, t1;
