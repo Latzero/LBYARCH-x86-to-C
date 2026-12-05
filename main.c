@@ -33,7 +33,7 @@ static int verify_against_c(const float *ref, const float *actual, size_t n, flo
     return 1;
 }
 
-static void run_example_smoke_test(void) {
+static void run_example_test(void) {
     printf("=== Example Smoke Test (n = 3, A = 2.0) ===\n");
     const size_t n = 3;
     const float a = 2.0f;
@@ -62,8 +62,7 @@ static void run_example_smoke_test(void) {
     } else {
         printf("Correctness check FAILED at index %zu (C=%.6f, ASM=%.6f).\n", idx, z_c[idx], z_asm[idx]);
     }
-    
-    (void)z_asm;
+
     printf("\n");
 }
 
@@ -123,7 +122,6 @@ static void benchmark_size(size_t n, int exp_pow2, LARGE_INTEGER freq) {
     print_first_ten("C kernel Z", z_c, n);
     printf("C kernel average time over %d runs: %.6f ms\n", BENCH_RUNS, avg_c_ms);
 
-    /* Uncomment once saxpy_asm is linked:
     double total_asm_ms = 0.0;
     for (int run = 0; run < BENCH_RUNS; ++run) {
         LARGE_INTEGER t0, t1;
@@ -143,9 +141,6 @@ static void benchmark_size(size_t n, int exp_pow2, LARGE_INTEGER freq) {
         printf("Correctness check FAILED at index %zu (C=%.6f, ASM=%.6f).\n",
                mismatch_idx, z_c[mismatch_idx], z_asm[mismatch_idx]);
     }
-    */
-    (void)z_asm;
-    (void)verify_against_c;
 
     free_vectors(x, y, z_c, z_asm);
     printf("\n");
@@ -157,7 +152,7 @@ int main(void) {
     LARGE_INTEGER freq;
     QueryPerformanceFrequency(&freq);
 
-    run_example_smoke_test();
+    run_example_test();
 
     /* Target sizes: 2^20, 2^24, and 2^30 (with 2^29 / 2^28 fallback if 2^30 exceeds RAM) */
     const int exponents[] = {20, 24, 28};
