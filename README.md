@@ -1,4 +1,4 @@
-# SAXPY Kernel Benchmark: C vs. x86-64 MASM
+# SAXPY Kernel Benchmark: C vs. x86-64
 
 This project implements and benchmarks the **SAXPY** kernel (`Z[i] = A * X[i] + Y[i]`) in both **C** and **x86-64 assembly (MASM)** using scalar SIMD floating-point instructions (`movss`, `mulss`, `addss`) under the Microsoft x64 calling convention. A C driver (`main.c`) benchmarks each kernel over **30 iterations** (timing only the kernel execution), prints the first 10 elements of `Z`, and verifies x86-64 outputs against the C reference.
 
