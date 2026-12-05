@@ -42,8 +42,17 @@ static void run_example_smoke_test(void) {
     float z_c[3] = {0.0f};
     float z_asm[3] = {0.0f};
 
+    const float expected[3] = {13.0f, 16.0f, 19.0f};
+    size_t c_mismatch = 0;
+
     saxpy_c(n, a, x, y, z_c);
     print_first_ten("C output", z_c, n);
+    if (verify_against_c(expected, z_c, n, 1e-5f, &c_mismatch)) {
+        printf("Correctness check (C): output matches expected values.\n");
+    } else {
+        printf("Correctness check (C) FAILED at index %zu (expected=%.6f, actual=%.6f).\n",
+               c_mismatch, expected[c_mismatch], z_c[c_mismatch]);
+    }
 
     /* Uncomment once saxpy_asm is added to the project:
     saxpy_asm(n, a, x, y, z_asm);
@@ -158,13 +167,17 @@ int main(void) {
     for (size_t i = 0; i < num_exponents; ++i) {
         int exp = exponents[i];
         size_t n = (size_t)1 << exp;
-        if (exp == 30 && !allocate_vectors(n, &(float *){NULL}, &(float *){NULL}, &(float *){NULL}, &(float *){NULL})) {
+        float *tx = NULL, *ty = NULL, *tzc = NULL, *tzasm = NULL;
+
+        if (allocate_vectors(n, &tx, &ty, &tzc, &tzasm)) {
+            free_vectors(tx, ty, tzc, tzasm);
+            benchmark_size(n, exp, freq);
+        } else if (exp == 30) {
             /* Fallback test if 2^30 is too large for this machine */
             int fallbacks[] = {29, 28};
             int succeeded = 0;
             for (size_t f = 0; f < sizeof(fallbacks) / sizeof(fallbacks[0]); ++f) {
                 size_t fn = (size_t)1 << fallbacks[f];
-                float *tx = NULL, *ty = NULL, *tzc = NULL, *tzasm = NULL;
                 if (allocate_vectors(fn, &tx, &ty, &tzc, &tzasm)) {
                     free_vectors(tx, ty, tzc, tzasm);
                     benchmark_size(fn, fallbacks[f], freq);
@@ -175,9 +188,9 @@ int main(void) {
             if (!succeeded) {
                 printf("Could not allocate 2^30, 2^29, or 2^28.\n");
             }
-            continue;
+        } else {
+            printf("Skipping n = 2^%d (%zu): insufficient memory.\n\n", exp, n);
         }
-        benchmark_size(n, exp, freq);
     }
 
     return 0;
