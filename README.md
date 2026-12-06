@@ -25,4 +25,4 @@ This project implements and benchmarks the **SAXPY** kernel (`Z[i] = A * X[i] + 
 ![x86-64 Output and Correctness Check](Screenshots/x86-64-output.png)
 
 ## Walkthrough Video
-[Watch the video here](#)
+[Watch the video here](https://www.youtube.com/watch?v=bDoVX7rcPJA)
